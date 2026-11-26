@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche de police – Coconut Grove Lodge</title>
+<meta name="description" content="Remplissez votre fiche de police avant votre arrivée au Coconut Grove Lodge, île Boulay, Abidjan.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Fiche de police – Coconut Grove Lodge">
+<meta property="og:description" content="À remplir avant votre arrivée : à l'accueil, il ne restera qu'à vérifier et signer.">
+<meta property="og:image" content="https://cyboabj-ctrl.github.io/coconut-fiche/apercu.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: accueillant et net, une fiche d'hôtel qu'on remplit sans effort
+   IDEA: la fiche cartonnée remise à la réception, en version téléphone
+   PICTURE: le formulaire lui-même, sous un bandeau vert lagune avec le perroquet
+   COLOUR and TYPE: vert lagune #0b4f43, sable clair, accent corail ; Fraunces pour les titres, Figtree pour le reste
+   LAYOUT: une colonne calme, une carte par personne, gros boutons tactiles */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f1ea,#0f1614);--card:light-dark(#fffdf8,#18221f);--ink:light-dark(#17231f,#e8efe9);--muted:light-dark(#5d6b65,#9db0a7);
+  --line:light-dark(#ddd6c7,#2b3a35);--green:#0b4f43;--green2:light-dark(#0f6b5c,#5fc0a8);--coral:light-dark(#c4452f,#ff8a72);--soft:light-dark(#e6efe9,#1d2d28);--warn:light-dark(#fff3dc,#3a2f17);--warnink:light-dark(#7a5205,#ffd68a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+.top{background:var(--green);color:#fff;padding:18px max(5vw,16px) 64px}
+.brand{display:flex;align-items:center;gap:12px;max-width:640px;margin:0 auto}
+.brand img{width:48px;height:48px;border-radius:12px;flex:none}
+.brand .n{font-weight:700;font-size:17px}.brand .s{font-size:13px;opacity:.8}
+.lang{margin-left:auto;display:flex;border:1px solid rgba(255,255,255,.45);border-radius:999px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:#fff;font:600 14px Figtree,sans-serif;padding:8px 13px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--green)}
+.top h1{font-size:clamp(32px,8vw,44px);max-width:640px;margin:22px auto 6px}
+.top p{max-width:640px;margin:0 auto;opacity:.9}.top p.rule{margin-top:8px;font-weight:700;opacity:1}
+main{max-width:640px;margin:-44px auto 0;padding:0 max(4vw,12px) 48px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 24px -16px rgba(0,0,0,.35)}
+.resa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.resa div b{display:block;font-size:13px;color:var(--muted);font-weight:500}.resa div span{font-weight:700;font-size:17px}
+.note{background:var(--warn);color:var(--warnink);border-radius:14px;padding:12px 14px;font-size:15px}
+.note b{display:block}
+.sec h2{font-size:24px;margin-bottom:4px}.sec>p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:5px}.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:600}.f label i{color:var(--coral);font-style:normal}
+input,select{font:16px Figtree,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:48px;padding:10px 12px;width:100%}
+input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--green2) 45%,transparent);border-color:var(--green2)}
+input[readonly]{background:var(--soft);border-color:transparent}
+.bad input,.bad select{border-color:var(--coral)}
+.err{color:var(--coral);font-size:13px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;background:var(--bg)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg input:checked+span{color:var(--green2)}.seg label:has(input:checked){border-color:var(--green2);background:var(--soft)}
+.sub{font-family:Figtree,sans-serif;font-size:13px;font-weight:700;color:var(--green2);margin:18px 0 10px;padding-top:14px;border-top:1px dashed var(--line);grid-column:1/-1}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ph h3{font-size:21px}
+.ok{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.ok.done{background:var(--green);color:#fff}
+.x{background:none;border:0;color:var(--coral);font:600 14px Figtree,sans-serif;min-height:40px;cursor:pointer}
+.add{border:1.5px dashed var(--green2);color:var(--green2);background:none;border-radius:14px;min-height:50px;font:700 16px Figtree,sans-serif;cursor:pointer;width:100%}
+.kid{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.check input{width:24px;height:24px;min-height:0;flex:none;margin-top:2px;accent-color:var(--green)}
+.send{background:var(--green);color:#fff;border:0;border-radius:16px;min-height:56px;font:700 18px Figtree,sans-serif;width:100%;cursor:pointer}
+.send:focus-visible,.add:focus-visible,.lang button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.small{font-size:13px;color:var(--muted)}
+.done-box{text-align:center;padding:28px 18px}
+.done-box .tick{width:72px;height:72px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:38px;margin:0 auto 14px}
+.hora{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.hora th{text-align:left;color:var(--muted);font-weight:500;padding:6px 8px 6px 0;width:42%;vertical-align:top}
+.hora td{padding:6px 0;font-weight:600;border-bottom:1px solid var(--line)}
+.hora caption{text-align:left;font-weight:700;padding:14px 0 4px;color:var(--green2)}
+.why{display:block;color:var(--green2);font-weight:600;text-decoration:none;padding:2px 4px;font-size:15px}.why span{text-decoration:underline;font-weight:500}
+.legal h2{font-size:22px;margin-bottom:6px}.legal h3{font:700 15px Figtree,sans-serif;margin:14px 0 4px}.legal p{margin:0;font-size:14.5px;color:var(--muted)}
+html{scroll-behavior:smooth}
+.demo{font-size:12.5px;text-align:center;color:var(--muted)}
+@media(max-width:480px){.grid{grid-template-columns:minmax(0,1fr)}.resa{gap:10px}}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .35s ease both}@keyframes up{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img alt="" src="data:image/png;base64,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"><div><div class="n">Coconut Grove Lodge</div><div class="s">Île Boulay · Abidjan</div></div>
+    <div class="lang" role="group" aria-label="Langue"><button type="button" data-l="fr" aria-pressed="true">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+  <h1 data-t="title"></h1>
+  <p data-t="intro"></p>
+  <p class="rule" data-t="rule"></p>
+</header>
+<main id="app"><section class="card"><p>Chargement de votre fiche…</p></section></main>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+(async () => {
+const P = new URLSearchParams(location.search), TOK = P.get("t") || "", APP = P.get("app")==="1";
+firebase.initializeApp({ apiKey: "AIzaSyCEFzqr6VJUxLHw4r3nHxQA8YwZPsxH-aE", authDomain: "coconut-reservations.firebaseapp.com", projectId: "coconut-reservations",
+  storageBucket: "coconut-reservations.firebasestorage.app", messagingSenderId: "568574699694", appId: "1:568574699694:web:160a8f9bd34dfba0aae53f" });
+const db = firebase.firestore(), ref = db.collection("fiches").doc(TOK || "-");
+let D = null;
+try{ const snap = await ref.get(); if (snap.exists) D = snap.data(); }catch(e){}
+if (!TOK || !D){ document.getElementById("app").innerHTML = '<section class="card"><h2>Lien invalide</h2><p>Ce lien de fiche de police n\'est pas valable ou a expiré. Contactez le Coconut Grove Lodge au 07 07 07 05 10.</p></section>'; return; }
+const RESA = { nom:D.nom||"", prenom:D.prenom||"", tel:D.tel||"", chambre:D.chambre||"", arrivee:D.arrivee, heure:D.heure||"", depart:D.depart, adultes:Math.max(1,D.adultes||1), enfants:D.enfants||0, fiche:D.numero||"" };
+const T = {
+ fr:{title:"Fiche de police",intro:"Remplissez votre fiche avant d'arriver : à l'accueil, il ne restera qu'à vérifier et signer.",rule:"Une fiche par personne de 18 ans ou plus. Les enfants sont inscrits sur la fiche de leur parent.",
+  room:"Chambre",arr:"Arrivée",dep:"Départ prévu",ppl:"Personnes",adults:"adulte(s)",kids:"enfant(s)",ficheNo:"Fiche n°",
+  bring:"À présenter à l'arrivée",bringTxt:"Ivoiriens : carte nationale d'identité. Étrangers résidents : carte de séjour. Visiteurs étrangers : passeport avec visa.",
+  stay:"Votre séjour",stayP:"Ces informations valent pour toute la chambre.",hour:"Heure d'arrivée",from:"Provenance (ville / pays)",to:"Destination suivante",
+  adult:"Adulte",adultP:"Chaque personne de 18 ans ou plus remplit sa propre fiche.",complete:"Complète",todo:"À compléter",
+  nom:"Nom",prenoms:"Prénoms",sexe:"Sexe",m:"Homme",f:"Femme",naiss:"Date de naissance",lieu:"Lieu de naissance",nat:"Nationalité",prof:"Profession",dom:"Domicile habituel (adresse, ville, pays)",tel:"Téléphone mobile",mail:"Adresse e-mail",
+  piece:"Pièce d'identité",nature:"Nature de la pièce",cni:"Carte nationale d'identité",sejour:"Carte de séjour",pass:"Passeport",att:"Attestation d'identité",autre:"Autre",precise:"Précisez",num:"Numéro de la pièce",deliv:"Date de délivrance",lieuDeliv:"Lieu de délivrance",exp:"Date d'expiration",visa:"Numéro de visa",
+  addAdult:"+ Ajouter un adulte",remove:"Retirer",kidsT:"Enfants (moins de 18 ans)",kidsP:"Ils n'ont pas de fiche à eux : ils sont inscrits sur celle de l'adulte qui les accompagne.",
+  child:"Enfant",with:"Accompagné par",parent:"Un parent",other:"Un autre adulte",addKid:"+ Ajouter un enfant",
+  otherNote:"Enfant accompagné par un adulte qui n'est pas son parent : merci d'apporter sa pièce d'identité et une autorisation parentale écrite.",
+  minor:"Moins de 18 ans : à inscrire plutôt dans la rubrique Enfants.",major:"18 ans ou plus : cette personne doit remplir sa propre fiche d'adulte.",
+  certify:"Je certifie l'exactitude de ces informations.",privacy:"J'ai pris connaissance du cadre légal et de la confidentialité, en bas de cette page.",
+  why:"Pourquoi cette fiche est-elle obligatoire ?",whyLink:"Voir le cadre légal en bas de page",
+  legalT:"Cadre légal et confidentialité",
+  legal:[["Code du tourisme","La loi n° 2014-139 du 24 mars 2014 portant Code du tourisme oblige les établissements d'hébergement à tenir un registre de leur clientèle."],
+   ["Déclaration des voyageurs (HORA)","La Direction générale de la Police nationale, avec le Ministère du Tourisme, a rendu obligatoire en 2023 l'enregistrement numérique des clients des hôtels et résidences (dispositif HORA). Chaque personne de 18 ans ou plus remplit sa propre fiche et présente une pièce d'identité valide ; les enfants sont inscrits sur la fiche de l'adulte qui les accompagne."],
+   ["Vos données personnelles","Conformément à la loi n° 2013-450 du 19 juin 2013 relative à la protection des données à caractère personnel, les informations de cette fiche sont collectées par le Coconut Grove Lodge uniquement pour tenir son registre et pour la déclaration des voyageurs aux autorités habilitées. Elles sont conservées par l'hôtel, de manière confidentielle et sécurisée, et ne sont transmises à personne d'autre. La copie saisie en ligne est supprimée 3 mois après votre départ ; la fiche signée est archivée par l'hôtel comme l'exige la réglementation."],
+   ["Vos droits","Vous pouvez accéder à vos données, les faire rectifier ou demander leur suppression lorsque la loi le permet, en écrivant à coconutgrove.abj@gmail.com ou au 07 07 07 05 10."]],
+  send:"Envoyer ma fiche",req:"Obligatoire",fix:"Il manque quelques informations : elles sont signalées en rouge.",
+  thanks:"Merci, votre fiche est envoyée !",thanksP:"À votre arrivée, nous vérifierons votre pièce d'identité et vous signerez la fiche. À bientôt au Coconut Grove Lodge.",
+  hotel:"Ce que l'hôtel a reçu",edit:"Modifier ma fiche",demo:"",back:"← Retour à l'appli",sending:"Envoi en cours…",neterr:"Envoi impossible : vérifiez votre connexion internet puis réessayez.",
+  ident:"Identité",stayShort:"Séjour",kidsShort:"Enfants rattachés",none:"Aucun"},
+ en:{title:"Guest registration form",intro:"Fill in your form before you arrive: at reception you will only need to check and sign.",rule:"One form per guest aged 18 or over. Children are listed on their parent's form.",
+  room:"Room",arr:"Arrival",dep:"Departure",ppl:"Guests",adults:"adult(s)",kids:"child(ren)",ficheNo:"Form no.",
+  bring:"Please bring on arrival",bringTxt:"Ivorian citizens: national ID card. Foreign residents: residence permit. Foreign visitors: passport with visa.",
+  stay:"Your stay",stayP:"This applies to the whole room.",hour:"Arrival time",from:"Coming from (city / country)",to:"Next destination",
+  adult:"Adult",adultP:"Every guest aged 18 or over fills in their own form.",complete:"Complete",todo:"To do",
+  nom:"Surname",prenoms:"First names",sexe:"Sex",m:"Male",f:"Female",naiss:"Date of birth",lieu:"Place of birth",nat:"Nationality",prof:"Occupation",dom:"Home address (street, city, country)",tel:"Mobile phone",mail:"Email",
+  piece:"Identity document",nature:"Document type",cni:"National ID card",sejour:"Residence permit",pass:"Passport",att:"Identity certificate",autre:"Other",precise:"Please specify",num:"Document number",deliv:"Date of issue",lieuDeliv:"Place of issue",exp:"Expiry date",visa:"Visa number",
+  addAdult:"+ Add an adult",remove:"Remove",kidsT:"Children (under 18)",kidsP:"They don't need their own form: they are listed on the form of the adult travelling with them.",
+  child:"Child",with:"Travelling with",parent:"A parent",other:"Another adult",addKid:"+ Add a child",
+  otherNote:"Child travelling with an adult who is not their parent: please bring the child's ID and a written parental authorisation.",
+  minor:"Under 18: please list this person under Children instead.",major:"18 or over: this person must fill in their own adult form.",
+  certify:"I certify that this information is accurate.",privacy:"I have read the legal framework and privacy notice at the bottom of this page.",
+  why:"Why is this form mandatory?",whyLink:"See the legal framework at the bottom of the page",
+  legalT:"Legal framework and privacy",
+  legal:[["Tourism Code","Law no. 2014-139 of 24 March 2014 (Ivorian Tourism Code) requires all accommodation providers to keep a register of their guests."],
+   ["Guest declaration (HORA)","Since 2023 the Ivorian National Police (DGPN), together with the Ministry of Tourism, requires hotels and residences to register their guests digitally (HORA system). Every guest aged 18 or over fills in their own form and shows a valid ID; children are listed on the form of the adult travelling with them."],
+   ["Your personal data","In accordance with Law no. 2013-450 of 19 June 2013 on personal data protection, the information on this form is collected by Coconut Grove Lodge solely to keep its guest register and to declare guests to the competent authorities. It is kept by the hotel, confidentially and securely, and shared with no one else. The online copy is deleted 3 months after your stay; the signed form is archived by the hotel as required by law."],
+   ["Your rights","You may access your data, have it corrected or ask for its deletion where the law allows, by writing to coconutgrove.abj@gmail.com or calling +225 07 07 07 05 10."]],
+  send:"Send my form",req:"Required",fix:"Some information is missing: it is highlighted in red.",
+  thanks:"Thank you, your form has been sent!",thanksP:"On arrival we will check your ID and you will sign the form. See you soon at Coconut Grove Lodge.",
+  hotel:"What the hotel received",edit:"Edit my form",demo:"",back:"← Back to the app",sending:"Sending…",neterr:"Could not send: please check your internet connection and try again.",
+  ident:"Identity",stayShort:"Stay",kidsShort:"Children listed",none:"None"}
+};
+const NAT = ["Ivoirienne","Française","Burkinabè","Malienne","Ghanéenne","Sénégalaise","Guinéenne","Libanaise","Nigériane","Togolaise","Béninoise","Camerounaise","Américaine","Britannique","Belge","Suisse","Allemande","Italienne","Espagnole","Chinoise","Marocaine"];
+let lang = "fr", sent = false, tried = false;
+const S = { stay:{heure:RESA.heure,from:"",to:""}, adults:[], kids:[], ok:false };
+const blankA = () => ({nom:"",prenoms:"",sexe:"",naiss:"",lieu:"",nat:"",prof:"",dom:"",tel:"",mail:"",nature:"",autre:"",num:"",deliv:"",lieuDeliv:"",exp:"",visa:""});
+const blankK = () => ({nom:"",prenoms:"",naiss:"",nat:"",with:"parent"});
+const KEY = "fiche-" + TOK;
+if (D.reponse) Object.assign(S, JSON.parse(JSON.stringify(D.reponse)), {ok:false});
+else try{ const d = JSON.parse(localStorage.getItem(KEY)||"null"); if (d) Object.assign(S,d); }catch(e){}
+if (!S.adults.length){ for (let i=0;i<RESA.adultes;i++) S.adults.push(blankA()); Object.assign(S.adults[0],{nom:RESA.nom,prenoms:RESA.prenom,tel:RESA.tel}); }
+if (!S.kids.length && RESA.enfants) for (let i=0;i<RESA.enfants;i++) S.kids.push(blankK());
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const t = k => T[lang][k];
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const dfmt = d => d ? new Intl.DateTimeFormat(lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date(d+"T12:00:00")) : "";
+const dshort = d => d ? d.split("-").reverse().join("/") : "";
+const age = d => { if (!d) return null; const a = new Date(RESA.arrivee), b = new Date(d); let y = a.getFullYear()-b.getFullYear(); if (a < new Date(a.getFullYear(), b.getMonth(), b.getDate())) y--; return y; };
+const REQ_A = ["nom","prenoms","sexe","naiss","lieu","nat","dom","nature","num","deliv","lieuDeliv"];
+const missA = (a,i) => REQ_A.filter(k=>!a[k]).concat(i===0 && !a.tel ? ["tel"] : []).concat(a.nature==="autre" && !a.autre ? ["autre"] : []).concat(a.nature==="pass" && a.nat!=="Ivoirienne" && !a.visa ? ["visa"] : []);
+const missK = k => ["nom","prenoms","naiss","nat"].filter(x=>!k[x]);
+const field = (path,key,label,type="text",req=false,full=false,extra="") => {
+  const [grp,i] = path, obj = grp==="stay" ? S.stay : S[grp][i], v = obj[key]??"", bad = tried && req && !v;
+  return `<div class="f${full?" full":""}${bad?" bad":""}"><label for="${grp}-${i}-${key}">${label}${req?" <i>*</i>":""}</label>
+    <input id="${grp}-${i}-${key}" data-g="${grp}" data-i="${i}" data-k="${key}" type="${type}" value="${esc(v)}" ${extra}${key==="nat"?' list="nats"':""}>${bad?`<span class="err">${t("req")}</span>`:""}</div>`;
+};
+const seg = (path,key,opts,label) => { const [g,i]=path, v=S[g][i][key], bad = tried && !v;
+  return `<div class="f full${bad?" bad":""}"><label>${label} <i>*</i></label><div class="seg">${opts.map(([val,lb])=>`<label><input type="radio" name="${g}-${i}-${key}" data-g="${g}" data-i="${i}" data-k="${key}" value="${val}"${v===val?" checked":""}><span>${lb}</span></label>`).join("")}</div>${bad?`<span class="err">${t("req")}</span>`:""}</div>`; };
+function adultCard(a,i){
+  const m = missA(a,i), ag = age(a.naiss);
+  return `<section class="card"><div class="ph"><h3>${t("adult")} ${i+1}</h3><span class="ok${m.length?"":" done"}">${m.length?t("todo"):"✓ "+t("complete")}</span></div>
+  <div class="grid">
+    ${field(["adults",i],"nom",t("nom"),"text",true)}${field(["adults",i],"prenoms",t("prenoms"),"text",true)}
+    ${seg(["adults",i],"sexe",[["M",t("m")],["F",t("f")]],t("sexe"))}
+    ${field(["adults",i],"naiss",t("naiss"),"date",true)}${field(["adults",i],"lieu",t("lieu"),"text",true)}
+    ${ag!==null && ag<18 ? `<div class="f full err">${t("minor")}</div>`:""}
+    ${field(["adults",i],"nat",t("nat"),"text",true)}${field(["adults",i],"prof",t("prof"))}
+    ${field(["adults",i],"dom",t("dom"),"text",true,true)}
+    ${field(["adults",i],"tel",t("tel"),"tel",i===0,false,'inputmode="tel"')}${field(["adults",i],"mail",t("mail"),"email",false,false,'inputmode="email"')}
+    <div class="sub">${t("piece")}</div>
+    <div class="f full${tried&&!a.nature?" bad":""}"><label for="adults-${i}-nature">${t("nature")} <i>*</i></label><select id="adults-${i}-nature" data-g="adults" data-i="${i}" data-k="nature">
+      <option value=""></option>${[["cni",t("cni")],["sejour",t("sejour")],["pass",t("pass")],["att",t("att")],["autre",t("autre")]].map(([v,l])=>`<option value="${v}"${a.nature===v?" selected":""}>${l}</option>`).join("")}</select>${tried&&!a.nature?`<span class="err">${t("req")}</span>`:""}</div>
+    ${a.nature==="autre" ? field(["adults",i],"autre",t("precise"),"text",true,true) : ""}
+    ${field(["adults",i],"num",t("num"),"text",true,true,'autocapitalize="characters"')}
+    ${field(["adults",i],"deliv",t("deliv"),"date",true)}${field(["adults",i],"lieuDeliv",t("lieuDeliv"),"text",true)}
+    ${field(["adults",i],"exp",t("exp"),"date")}
+    ${a.nature==="pass" && a.nat!=="Ivoirienne" ? field(["adults",i],"visa",t("visa"),"text",true) : ""}
+  </div>${i>0 && i>=RESA.adultes ? `<button type="button" class="x" data-rm="adults" data-i="${i}">${t("remove")}</button>`:""}</section>`;
+}
+function kidCard(k,i){
+  const ag = age(k.naiss);
+  return `<div class="kid"><div class="ph"><h3 style="font-size:18px">${t("child")} ${i+1}</h3><button type="button" class="x" data-rm="kids" data-i="${i}">${t("remove")}</button></div><div class="grid">
+    ${field(["kids",i],"nom",t("nom"),"text",true)}${field(["kids",i],"prenoms",t("prenoms"),"text",true)}
+    ${field(["kids",i],"naiss",t("naiss"),"date",true)}${field(["kids",i],"nat",t("nat"),"text",true)}
+    ${ag!==null && ag>=18 ? `<div class="f full err">${t("major")}</div>`:""}
+    <div class="f full"><label>${t("with")}</label><div class="seg">${[["parent",t("parent")],["autre",t("other")]].map(([v,l])=>`<label><input type="radio" name="kids-${i}-with" data-g="kids" data-i="${i}" data-k="with" value="${v}"${k.with===v?" checked":""}><span>${l}</span></label>`).join("")}</div></div>
+    ${k.with==="autre" ? `<div class="f full note">${t("otherNote")}</div>`:""}
+  </div></div>`;
+}
+const natLabel = (a) => ({cni:t("cni"),sejour:t("sejour"),pass:t("pass"),att:t("att"),autre:a.autre||t("autre")})[a.nature]||"";
+function horaView(){
+  const rows = (cap, list) => `<table class="hora"><caption>${cap}</caption>${list.filter(([,v])=>v).map(([k,v])=>`<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join("")}</table>`;
+  return S.adults.map((a,i)=> rows(`${t("adult")} ${i+1} · ${esc(a.nom)} ${esc(a.prenoms)}`, [
+    [t("nom"),a.nom],[t("prenoms"),a.prenoms],[t("sexe"),a.sexe],[t("naiss"),dshort(a.naiss)],[t("lieu"),a.lieu],[t("nat"),a.nat],[t("prof"),a.prof],[t("dom"),a.dom],[t("tel"),a.tel],[t("mail"),a.mail],
+    [t("nature"),natLabel(a)],[t("num"),a.num],[t("deliv"),dshort(a.deliv)],[t("lieuDeliv"),a.lieuDeliv],[t("exp"),dshort(a.exp)],[t("visa"),a.visa],
+    [t("arr"),`${dshort(RESA.arrivee)} ${S.stay.heure}`],[t("dep"),dshort(RESA.depart)],[t("from"),S.stay.from],[t("to"),S.stay.to],[t("room"),RESA.chambre],
+    [t("kidsShort"), i===0 ? (S.kids.map(k=>`${k.nom} ${k.prenoms} (${dshort(k.naiss)}, ${k.nat})`).join(" ; ")||t("none")) : t("none")]])).join("");
+}
+function render(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===lang));
+  const app = document.getElementById("app");
+  if (sent){
+    app.innerHTML = `<section class="card done-box"><div class="tick">✓</div><h2>${t("thanks")}</h2><p>${t("thanksP")}</p><button type="button" class="add" id="edit">${t("edit")}</button>
+      ${APP?`<p><a class="why" href="../index.html">${t("back")}</a></p>`:""}</section>
+      ${APP?`<section class="card"><h2 style="font-size:20px">${t("hotel")}</h2>${horaView()}</section>`:""}`;
+    document.getElementById("edit").onclick = ()=>{ sent=false; render(); scrollTo(0,0); };
+    return;
+  }
+  app.innerHTML = `
+  <section class="card"><div class="resa">
+    <div><b>${t("room")}</b><span>${RESA.chambre}</span></div><div><b>${t("ficheNo")}</b><span>${RESA.fiche}</span></div>
+    <div><b>${t("arr")}</b><span>${dfmt(RESA.arrivee)}</span></div><div><b>${t("dep")}</b><span>${dfmt(RESA.depart)}</span></div>
+    <div><b>${t("ppl")}</b><span>${RESA.adultes} ${t("adults")}${RESA.enfants?` · ${RESA.enfants} ${t("kids")}`:""}</span></div></div></section>
+  <div class="note"><b>${t("bring")}</b>${t("bringTxt")}</div>
+  <a class="why" href="#cadre-legal">${t("why")} <span>${t("whyLink")} ↓</span></a>
+  <section class="card sec"><h2>${t("stay")}</h2><p>${t("stayP")}</p><div class="grid">
+    <div class="f"><label>${t("arr")}</label><input readonly value="${dshort(RESA.arrivee)}"></div>${field(["stay",0],"heure",t("hour"),"time")}
+    <div class="f full"><label>${t("dep")}</label><input readonly value="${dshort(RESA.depart)}"></div>
+    ${field(["stay",0],"from",t("from"),"text",true)}${field(["stay",0],"to",t("to"))}</div></section>
+  <div class="sec" style="padding:4px 4px 0"><p>${t("adultP")}</p></div>
+  ${S.adults.map(adultCard).join("")}
+  <button type="button" class="add" id="addA">${t("addAdult")}</button>
+  <section class="card sec"><h2>${t("kidsT")}</h2><p>${t("kidsP")}</p>${S.kids.map(kidCard).join("")}<button type="button" class="add" id="addK">${t("addKid")}</button></section>
+  <section class="card"><label class="check${tried&&!S.ok?" err":""}"><input type="checkbox" id="okc"${S.ok?" checked":""}><span><b>${t("certify")}</b><br><span class="small">${t("privacy")}</span></span></label></section>
+  ${tried && !valid() ? `<div class="note" role="alert">${t("fix")}</div>`:""}
+  <button type="button" class="send" id="send">${t("send")}</button>
+  <section class="card legal" id="cadre-legal"><h2>${t("legalT")}</h2>${t("legal").map(([h,p])=>`<h3>${h}</h3><p>${p}</p>`).join("")}</section>
+  ${APP?`<p><a class="why" href="../index.html">${t("back")}</a></p>`:""}
+  <datalist id="nats">${NAT.map(n=>`<option value="${n}">`).join("")}</datalist>`;
+}
+const valid = () => S.stay.from && S.ok && S.adults.every((a,i)=>!missA(a,i).length) && S.kids.every(k=>!missK(k).length);
+const app = document.getElementById("app");
+app.addEventListener("input", e=>{
+  const el = e.target, g = el.dataset.g; if (!g) return;
+  const obj = g==="stay" ? S.stay : S[g][+el.dataset.i]; obj[el.dataset.k] = el.value; save();
+  // mises à jour qui changent l'affichage (pièce, nationalité, date de naissance, accompagnant)
+  if (el.type==="radio" || el.tagName==="SELECT" || el.type==="date" || el.dataset.k==="nat"){ const id = el.id, pos = scrollY; render(); scrollTo(0,pos); const n = id && document.getElementById(id); if (n && el.type!=="radio" && el.tagName!=="SELECT" && el.type!=="date") n.focus(); }
+});
+app.addEventListener("change", e=>{ if (e.target.id==="okc"){ S.ok = e.target.checked; save(); } });
+app.addEventListener("click", async e=>{
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id==="addA"){ S.adults.push(blankA()); save(); render(); }
+  else if (b.id==="addK"){ S.kids.push(blankK()); save(); render(); }
+  else if (b.dataset.rm){ S[b.dataset.rm].splice(+b.dataset.i,1); save(); render(); }
+  else if (b.id==="send"){
+    tried = true;
+    if (valid()){
+      b.disabled = true; b.textContent = t("sending");
+      try{ await ref.update({ reponse: { stay:S.stay, adults:S.adults, kids:S.kids }, statut:"recue", recue: Date.now(), langue: lang }); sent = true; render(); scrollTo(0,0); }
+      catch(err){ b.disabled = false; b.textContent = t("send"); const n = document.createElement("div"); n.className="note"; n.setAttribute("role","alert"); n.textContent = t("neterr"); b.before(n); }
+    }
+    else { render(); const f = document.querySelector(".bad input, .bad select, .check.err input"); if (f){ f.scrollIntoView({block:"center"}); f.focus({preventScroll:true}); } }
+  }
+});
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{ lang = b.dataset.l; render(); });
+if (D.statut==="recue" && D.reponse) sent = true;
+render();
+})();
+</script>
+</body>
+</html>
