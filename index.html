@@ -51,6 +51,7 @@ input:focus,select:focus{outline:3px solid color-mix(in srgb,var(--green2) 45%,t
 input[readonly]{background:var(--soft);border-color:transparent}
 .bad input,.bad select{border-color:var(--coral)}
 .err{color:var(--coral);font-size:13px}
+.d3{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr);gap:6px}.d3 select{padding:10px 6px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg label{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;font-weight:600;cursor:pointer;background:var(--bg)}
 .seg input{position:absolute;opacity:0;width:1px;height:1px}
@@ -155,11 +156,22 @@ const S = { stay:{heure:RESA.heure,from:"",to:""}, adults:[], kids:[], ok:false 
 const blankA = () => ({nom:"",prenoms:"",sexe:"",naiss:"",lieu:"",nat:"",prof:"",dom:"",tel:"",mail:"",nature:"",autre:"",num:"",deliv:"",lieuDeliv:"",exp:"",visa:""});
 const blankK = () => ({nom:"",prenoms:"",naiss:"",nat:"",with:"parent"});
 const KEY = "fiche-" + TOK;
-if (D.reponse) Object.assign(S, JSON.parse(JSON.stringify(D.reponse)), {ok:false});
-else try{ const d = JSON.parse(localStorage.getItem(KEY)||"null"); if (d) Object.assign(S,d); }catch(e){}
+// on reprend la version la plus récente : brouillon de cet appareil, brouillon du cloud ou fiche envoyée
+{ const cand = [];
+  try{ const d = JSON.parse(localStorage.getItem(KEY)||"null"); if (d) cand.push([d._maj||0, d]); }catch(e){}
+  if (D.brouillon) cand.push([D.brouillonMaj||0, D.brouillon]);
+  if (D.reponse) cand.push([D.recue||0, D.reponse]);
+  cand.sort((a,b)=>b[0]-a[0]);
+  if (cand.length) Object.assign(S, JSON.parse(JSON.stringify(cand[0][1])), {ok:false}); }
 if (!S.adults.length){ for (let i=0;i<RESA.adultes;i++) S.adults.push(blankA()); Object.assign(S.adults[0],{nom:RESA.nom,prenoms:RESA.prenom,tel:RESA.tel}); }
 if (!S.kids.length && RESA.enfants) for (let i=0;i<RESA.enfants;i++) S.kids.push(blankK());
-const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+let tSync = null;
+const save = () => {
+  S._maj = Date.now();
+  try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+  // brouillon aussi dans le cloud (toutes les 2 s au plus) : reprise possible depuis un autre appareil
+  clearTimeout(tSync); tSync = setTimeout(()=>{ ref.update({ brouillon: { stay:S.stay, adults:S.adults, kids:S.kids }, brouillonMaj: S._maj }).catch(()=>{}); }, 2000);
+};
 const t = k => T[lang][k];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const dfmt = d => d ? new Intl.DateTimeFormat(lang==="fr"?"fr-FR":"en-GB",{weekday:"long",day:"numeric",month:"long"}).format(new Date(d+"T12:00:00")) : "";
@@ -168,6 +180,24 @@ const age = d => { if (!d) return null; const a = new Date(RESA.arrivee), b = ne
 const REQ_A = ["nom","prenoms","sexe","naiss","lieu","nat","dom","nature","num","deliv","lieuDeliv"];
 const missA = (a,i) => REQ_A.filter(k=>!a[k]).concat(i===0 && !a.tel ? ["tel"] : []).concat(a.nature==="autre" && !a.autre ? ["autre"] : []).concat(a.nature==="pass" && a.nat!=="Ivoirienne" && !a.visa ? ["visa"] : []);
 const missK = k => ["nom","prenoms","naiss","nat"].filter(x=>!k[x]);
+const MOIS = { fr:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],
+  en:["January","February","March","April","May","June","July","August","September","October","November","December"] };
+const AN = new Date().getFullYear();
+const ANNEES = { adulte:[AN-18,1920], enfant:[AN,AN-18], deliv:[AN,1990], exp:[AN,AN+20] };
+const dateOk = (y,m,d) => { const x = new Date(Date.UTC(y,m-1,d)); return x.getUTCFullYear()==y && x.getUTCMonth()==m-1 && x.getUTCDate()==d; };
+// date en trois listes : jour / mois / année
+const dfield = (path,key,label,kind,req=false) => {
+  const [grp,i] = path, obj = S[grp][i], v = obj[key]||"", part = obj["_"+key] || {};
+  const [y0,m0,d0] = v ? v.split("-").map(Number) : [part.y||"", part.m||"", part.d||""];
+  const [a,b] = ANNEES[kind], ans = []; for (let y=a; a<=b ? y<=b : y>=b; y += a<=b?1:-1) ans.push(y);
+  const bad = tried && req && !v, imp = part.y && part.m && part.d && !v;
+  const sel = (p, opts, cur, lbl) => `<select id="${grp}-${i}-${key}-${p}" data-g="${grp}" data-i="${i}" data-k="${key}" data-part="${p}" aria-label="${label} – ${lbl}"><option value="">${lbl}</option>${opts.map(([val,l])=>`<option value="${val}"${String(cur)===String(val)?" selected":""}>${l}</option>`).join("")}</select>`;
+  return `<div class="f${bad||imp?" bad":""}"><label for="${grp}-${i}-${key}-d">${label}${req?" <i>*</i>":""}</label><div class="d3">
+    ${sel("d", Array.from({length:31},(_,k)=>[k+1,k+1]), d0, lang==="fr"?"Jour":"Day")}
+    ${sel("m", MOIS[lang].map((n,k)=>[k+1,n]), m0, lang==="fr"?"Mois":"Month")}
+    ${sel("y", ans.map(y=>[y,y]), y0, lang==="fr"?"Année":"Year")}</div>
+    ${imp?`<span class="err">${lang==="fr"?"Date impossible":"Invalid date"}</span>`:bad?`<span class="err">${t("req")}</span>`:""}</div>`;
+};
 const field = (path,key,label,type="text",req=false,full=false,extra="") => {
   const [grp,i] = path, obj = grp==="stay" ? S.stay : S[grp][i], v = obj[key]??"", bad = tried && req && !v;
   return `<div class="f${full?" full":""}${bad?" bad":""}"><label for="${grp}-${i}-${key}">${label}${req?" <i>*</i>":""}</label>
@@ -181,7 +211,7 @@ function adultCard(a,i){
   <div class="grid">
     ${field(["adults",i],"nom",t("nom"),"text",true)}${field(["adults",i],"prenoms",t("prenoms"),"text",true)}
     ${seg(["adults",i],"sexe",[["M",t("m")],["F",t("f")]],t("sexe"))}
-    ${field(["adults",i],"naiss",t("naiss"),"date",true)}${field(["adults",i],"lieu",t("lieu"),"text",true)}
+    ${dfield(["adults",i],"naiss",t("naiss"),"adulte",true)}${field(["adults",i],"lieu",t("lieu"),"text",true)}
     ${ag!==null && ag<18 ? `<div class="f full err">${t("minor")}</div>`:""}
     ${field(["adults",i],"nat",t("nat"),"text",true)}${field(["adults",i],"prof",t("prof"))}
     ${field(["adults",i],"dom",t("dom"),"text",true,true)}
@@ -191,8 +221,8 @@ function adultCard(a,i){
       <option value=""></option>${[["cni",t("cni")],["sejour",t("sejour")],["pass",t("pass")],["att",t("att")],["autre",t("autre")]].map(([v,l])=>`<option value="${v}"${a.nature===v?" selected":""}>${l}</option>`).join("")}</select>${tried&&!a.nature?`<span class="err">${t("req")}</span>`:""}</div>
     ${a.nature==="autre" ? field(["adults",i],"autre",t("precise"),"text",true,true) : ""}
     ${field(["adults",i],"num",t("num"),"text",true,true,'autocapitalize="characters"')}
-    ${field(["adults",i],"deliv",t("deliv"),"date",true)}${field(["adults",i],"lieuDeliv",t("lieuDeliv"),"text",true)}
-    ${field(["adults",i],"exp",t("exp"),"date")}
+    ${dfield(["adults",i],"deliv",t("deliv"),"deliv",true)}${field(["adults",i],"lieuDeliv",t("lieuDeliv"),"text",true)}
+    ${dfield(["adults",i],"exp",t("exp"),"exp")}
     ${a.nature==="pass" && a.nat!=="Ivoirienne" ? field(["adults",i],"visa",t("visa"),"text",true) : ""}
   </div>${i>0 && i>=RESA.adultes ? `<button type="button" class="x" data-rm="adults" data-i="${i}">${t("remove")}</button>`:""}</section>`;
 }
@@ -200,7 +230,7 @@ function kidCard(k,i){
   const ag = age(k.naiss);
   return `<div class="kid"><div class="ph"><h3 style="font-size:18px">${t("child")} ${i+1}</h3><button type="button" class="x" data-rm="kids" data-i="${i}">${t("remove")}</button></div><div class="grid">
     ${field(["kids",i],"nom",t("nom"),"text",true)}${field(["kids",i],"prenoms",t("prenoms"),"text",true)}
-    ${field(["kids",i],"naiss",t("naiss"),"date",true)}${field(["kids",i],"nat",t("nat"),"text",true)}
+    ${dfield(["kids",i],"naiss",t("naiss"),"enfant",true)}${field(["kids",i],"nat",t("nat"),"text",true)}
     ${ag!==null && ag>=18 ? `<div class="f full err">${t("major")}</div>`:""}
     <div class="f full"><label>${t("with")}</label><div class="seg">${[["parent",t("parent")],["autre",t("other")]].map(([v,l])=>`<label><input type="radio" name="kids-${i}-with" data-g="kids" data-i="${i}" data-k="with" value="${v}"${k.with===v?" checked":""}><span>${l}</span></label>`).join("")}</div></div>
     ${k.with==="autre" ? `<div class="f full note">${t("otherNote")}</div>`:""}
@@ -253,7 +283,14 @@ const valid = () => S.stay.from && S.ok && S.adults.every((a,i)=>!missA(a,i).len
 const app = document.getElementById("app");
 app.addEventListener("input", e=>{
   const el = e.target, g = el.dataset.g; if (!g) return;
-  const obj = g==="stay" ? S.stay : S[g][+el.dataset.i]; obj[el.dataset.k] = el.value; save();
+  const obj = g==="stay" ? S.stay : S[g][+el.dataset.i], k = el.dataset.k;
+  if (el.dataset.part){
+    const part = obj["_"+k] ||= {}, cur = obj[k] ? obj[k].split("-").map(Number) : null;
+    if (cur && !part.y){ part.y = cur[0]; part.m = cur[1]; part.d = cur[2]; }
+    part[el.dataset.part] = el.value ? +el.value : "";
+    obj[k] = (part.y && part.m && part.d && dateOk(part.y,part.m,part.d)) ? `${part.y}-${String(part.m).padStart(2,"0")}-${String(part.d).padStart(2,"0")}` : "";
+  } else obj[k] = el.value;
+  save();
   // mises à jour qui changent l'affichage (pièce, nationalité, date de naissance, accompagnant)
   if (el.type==="radio" || el.tagName==="SELECT" || el.type==="date" || el.dataset.k==="nat"){ const id = el.id, pos = scrollY; render(); scrollTo(0,pos); const n = id && document.getElementById(id); if (n && el.type!=="radio" && el.tagName!=="SELECT" && el.type!=="date") n.focus(); }
 });
